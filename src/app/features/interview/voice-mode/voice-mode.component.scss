@@ -1,0 +1,116 @@
+$primary:   #2563EB;
+$secondary: #0F172A;
+$accent:    #14B8A6;
+$danger:    #EF4444;
+$muted:     #64748B;
+
+.voice-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  height: calc(100vh - 120px);
+  background: $secondary;
+  padding: 40px;
+  font-family: 'Poppins', 'Inter', sans-serif;
+}
+
+.ai-text {
+  max-width: 520px;
+  text-align: center;
+  color: white;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0;
+  min-height: 52px;
+}
+
+// Orbe principal
+.voice-orb {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #1E3A8A, $secondary);
+  border: 2px solid rgba($primary, .3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color .3s, box-shadow .3s;
+  user-select: none;
+
+  &:hover { transform: scale(1.03); }
+
+  &.listening {
+    border-color: $danger;
+    animation: orbPulse 1s ease-in-out infinite;
+  }
+
+  &.speaking {
+    border-color: $accent;
+    box-shadow: 0 0 32px rgba($accent, .35);
+  }
+
+  &.thinking {
+    border-color: rgba($primary, .5);
+  }
+}
+
+@keyframes orbPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba($danger, .35); }
+  50%       { box-shadow: 0 0 0 22px rgba($danger, 0); }
+}
+
+// Thinking dots dans l'orbe
+.thinking-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+
+  span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(white, .7);
+
+    &:nth-child(1) { animation: tBounce .8s ease-in-out infinite; }
+    &:nth-child(2) { animation: tBounce .8s .2s ease-in-out infinite; }
+    &:nth-child(3) { animation: tBounce .8s .4s ease-in-out infinite; }
+  }
+}
+
+@keyframes tBounce {
+  0%, 100% { transform: translateY(0); opacity: .4; }
+  50%       { transform: translateY(-6px); opacity: 1; }
+}
+
+.voice-status {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.voice-hint {
+  color: $muted;
+  font-size: 13px;
+  text-align: center;
+}
+
+.user-transcript {
+  max-width: 480px;
+  text-align: center;
+  color: #60A5FA;
+  font-size: 14px;
+  line-height: 1.55;
+  font-style: italic;
+  margin: 0;
+  animation: fadeUp .3s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

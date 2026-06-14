@@ -1,0 +1,113 @@
+<div class="avatar-layout">
+
+  <!-- ══ Panneau gauche : Avatar 3D ══ -->
+  <aside class="avatar-panel">
+
+    <!-- Canvas Three.js -->
+    <div class="canvas-wrapper">
+      <canvas #avatarCanvas></canvas>
+
+      <!-- Ring d'état -->
+      <div class="status-ring" [class.speaking]="avatarState === 'speaking'"
+                                [class.listening]="avatarState === 'listening'"></div>
+
+      <!-- Loading overlay -->
+      <div class="canvas-overlay" *ngIf="!isStarted">
+        <span class="overlay-icon">🧑‍💼</span>
+        <p>Avatar en cours de chargement…</p>
+      </div>
+    </div>
+
+    <h2 class="avatar-name">Alex — Recruteur IA</h2>
+
+    <div class="avatar-status">
+      <span class="dot-live"></span>
+      <span *ngIf="avatarState === 'idle'">En attente</span>
+      <span *ngIf="avatarState === 'speaking'">Parle…</span>
+      <span *ngIf="avatarState === 'listening'">Écoute…</span>
+      <span *ngIf="avatarState === 'thinking'">Analyse…</span>
+    </div>
+
+    <!-- Waveform -->
+    <div class="waveform" [class.active]="isSpeaking">
+      <div class="wave-bar" *ngFor="let b of [1,2,3,4,5,6,7,8]"></div>
+    </div>
+
+    <!-- Bouton démarrer -->
+    <button class="btn-primary full-width" *ngIf="!isStarted" (click)="startInterview()">
+      ▶ Démarrer l'entretien
+    </button>
+
+  </aside>
+
+  <!-- ══ Panneau droit : Conversation ══ -->
+  <section class="chat-panel">
+
+    <!-- Header question + timer -->
+    <div class="question-header">
+      <div class="question-info">
+        <span class="question-label">Question {{ questionIndex + 1 }} / {{ questions.length || 4 }}</span>
+        <p class="question-text">{{ currentQuestion?.text || 'Prêt à démarrer ?' }}</p>
+      </div>
+      <div class="timer-badge" [class.danger]="timerDanger">{{ timerDisplay }}</div>
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="progress"></div>
+    </div>
+
+    <!-- Transcript -->
+    <div class="transcript-area">
+
+      <div *ngFor="let msg of transcript"
+           class="bubble"
+           [class.ai]="msg.role === 'ai'"
+           [class.user]="msg.role === 'user'">
+        <div class="bubble-role">{{ msg.role === 'ai' ? 'Alex · IA' : 'Vous' }}</div>
+        <p>{{ msg.text }}</p>
+      </div>
+
+      <!-- Indicateur typing -->
+      <div class="typing-indicator" *ngIf="avatarState === 'thinking'">
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+        <span class="typing-dot"></span>
+      </div>
+
+    </div>
+
+    <!-- Contrôles réponse -->
+    <div class="controls" *ngIf="isStarted">
+
+      <!-- Bouton micro -->
+      <button class="mic-btn" [class.recording]="isRecording" (click)="toggleMic()" title="Microphone">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </button>
+
+      <!-- Zone de texte -->
+      <textarea
+        class="user-input"
+        [(ngModel)]="userInput"
+        placeholder="Tapez votre réponse ou utilisez le micro…"
+        rows="1"
+        (keydown.enter)="handleKeydown($event)"
+      ></textarea>
+
+      <!-- Bouton envoyer -->
+      <button class="btn-primary"
+              [disabled]="!userInput.trim()"
+              (click)="sendAnswer()">
+        Répondre →
+      </button>
+
+    </div>
+
+  </section>
+</div>
