@@ -28,6 +28,10 @@
     "@angular/cli": "^17.0.0",
     "@angular/compiler-cli": "^17.0.0",
     "@types/node": "^20.0.0",
+<<<<<<< HEAD
     "typescript": "^5.4.5"
+=======
+    "typescript": "^5.2.0"
+>>>>>>> 46f83b2f7b777efb78ee9d39600da4e8e91ca51a
   }
 }
